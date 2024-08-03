@@ -1,0 +1,14 @@
+{
+  "name": "aircontrol",
+  "module": "index.js",
+  "dependencies": {
+    "obniz": "^3.31.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "scripts": {
+    "start": "bunx run index.js"
+  },
+  "type": "commonjs"
+}
