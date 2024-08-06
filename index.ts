@@ -1,13 +1,14 @@
-const Obniz = require("obniz")
-const cold = require("./signals/cold")
-const warm = require("./signals/warm")
+import Obniz from "obniz"
+import { cold } from "./signals/cold"
+import { warm } from "./signals/warm"
+import sheets from "./sheets"
 
-const obniz = new Obniz(process.env.OBNIZ_ID)
+const obniz = new Obniz(process.env.OBNIZ_ID as string)
 
 const config = {
   state: "STAY",
   high: 24.5,
-  low: 22,
+  low: 22.5,
 }
 
 obniz.onconnect = async () => {
@@ -28,7 +29,7 @@ obniz.onconnect = async () => {
   const irModule = obniz.wired("IRModule", { vcc: 0, send: 1, recv: 2, gnd: 3 })
 
   // ディスプレイ初期化
-  obniz.display.clear()
+  obniz.display?.clear()
 
   config.state = "STAY"
 
@@ -42,13 +43,14 @@ obniz.onconnect = async () => {
     config.state = "OFF"
   }
 
-  obniz.display.print(
+  obniz.display?.print(
     `${temperature}C\n${Math.ceil(humidity)}%\n${config.state}`
   )
 
-  console.log(
-    `${new Date().toISOString()},${temperature},${Math.ceil(humidity)}%,${
-      config.state
-    }`
-  )
+  sheets({
+    dateTime: new Date().toISOString(),
+    temperature,
+    humidity,
+    state: config.state,
+  })
 }
