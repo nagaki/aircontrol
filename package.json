@@ -2,14 +2,14 @@
   "name": "aircontrol",
   "type": "module",
   "dependencies": {
-    "google-auth-library": "^9.13.0",
+    "google-auth-library": "^9.15.1",
     "googleapis": "^140.0.1",
     "obniz": "^3.31.0"
   },
   "devDependencies": {
     "@types/bun": "latest",
-    "tsx": "^4.16.5",
-    "typescript": "^5.5.4"
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
   },
   "scripts": {
     "dev": "bunx tsx index.ts",
